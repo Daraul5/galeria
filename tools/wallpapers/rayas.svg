@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1072" height="1448" viewBox="0 0 1072 1448">
+  <!-- Striped wallpaper: wide pale bands with a fine line on each edge. -->
+  <defs>
+    <pattern id="p" width="134" height="100" patternUnits="userSpaceOnUse">
+      <rect width="134" height="100" fill="#eeeeee"/>
+      <rect x="67" width="67" height="100" fill="#dddddd"/>
+      <rect x="61" width="2" height="100" fill="#cccccc"/>
+      <rect x="128" width="2" height="100" fill="#cccccc"/>
+    </pattern>
+  </defs>
+  <rect width="1072" height="1448" fill="url(#p)"/>
+</svg>

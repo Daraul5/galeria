@@ -1,0 +1,9 @@
+# Close to KOReader's style: 4 spaces, double quotes, `Widget:new { ... }` without parentheses
+# (StyLua always puts a space before a table argument).
+column_width = 100
+line_endings = "Unix"
+indent_type = "Spaces"
+indent_width = 4
+quote_style = "AutoPreferDouble"
+call_parentheses = "NoSingleTable"
+collapse_simple_statement = "Never"

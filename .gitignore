@@ -1,0 +1,18 @@
+# Test profiles for desktop KOReader (make run, make smoke)
+.koreader-home/
+.koreader-smoke/
+# Release zips (make release)
+dist/
+# Reading settings KOReader leaves next to a file opened as a document, and macOS folder data:
+# never committed, deployed or zipped (tools/stage-plugin.sh)
+*.sdr/
+.DS_Store
+# Editor settings
+.vscode/
+# Screenshots and pictures stay on this computer only: the reader's pictures may be copyrighted.
+# Only the plugin's own assets are committed.
+*.png
+*.jpg
+*.jpeg
+*.webp
+!galeria.koplugin/assets/**/*.png

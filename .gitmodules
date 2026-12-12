@@ -1,0 +1,4 @@
+[submodule "koreader"]
+	path = koreader
+	url = https://github.com/koreader/koreader.git
+	shallow = true
