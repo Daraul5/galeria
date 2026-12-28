@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+Nada todavía.
+
+## 0.1.1 (2026-12-28)
+
+Arreglos tras probar la 0.1.0 en el Kindle: menos fantasmas de tinta con portadas oscuras, y los fondos copiados a la carpeta del plugin ya aparecen. Para actualizar, descomprime `galeria.koplugin-0.1.1.zip` dentro de `koreader/plugins/`, encima de la versión anterior, y reinicia KOReader. Si guardaste fondos en `koreader/plugins/galeria.koplugin/assets/wallpapers/`, no borres esa carpeta antes de descomprimir: copia primero tus fondos a `koreader/settings/galeria/wallpapers/`.
+
 ### Arreglado
 - **Fantasmas de tinta con portadas oscuras**: cada cambio de las imágenes en pantalla (abrir la galería o una imagen, pasar de página o de imagen, ocultar la descripción, despejar la pantalla, editar un texto, cambiar de fondo, girar) hace ahora un refresco completo con parpadeo (`full`), el que KOReader recomienda para imágenes grandes. Antes era un refresco sin parpadeo (`ui`) y uno completo solo cada 6 páginas. La hoja de fondos parpadea solo su parte de la pantalla al abrir y cerrar.
 - **Fondos copiados a la carpeta del plugin**: las imágenes que copies a `koreader/plugins/galeria.koplugin/assets/wallpapers/`, junto a los fondos de serie, ahora salen en el selector como tuyas. Antes solo se buscaban en `koreader/settings/galeria/wallpapers/`, que sigue siendo la carpeta recomendada y gana si hay un archivo con el mismo nombre en las dos.

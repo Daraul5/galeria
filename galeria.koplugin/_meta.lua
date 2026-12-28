@@ -12,7 +12,7 @@ plugin (pluginloader.lua:254-257), its plugin manager shows the description
 local T = require("ffi/util").template
 local _ = require("galeria/i18n").gettext
 
-local VERSION = "0.1.0"
+local VERSION = "0.1.1"
 
 return {
     fullname = _("Gallery"),
