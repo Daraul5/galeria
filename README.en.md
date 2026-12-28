@@ -14,6 +14,7 @@ A quiet corner for [KOReader](https://github.com/koreader/koreader): your pictur
 - **A clear screen**: the four-corner button leaves only the frame, with no buttons and no card. Swipes still turn the pictures, and a tap (or Back) brings everything back.
 - **Fixed or editable descriptions**: they come from a `.txt` file next to the picture, and can be changed on the device with "Edit". "Restore" goes back to the file's text.
 - **Wallpapers**: six built in (plaster, brick, wood, linen, stripes and damask), "No wallpaper" and your own.
+- **No e-ink ghosts**: whenever the pictures on screen change (opening, turning a page or a picture, hiding the description or changing the wallpaper), the screen does a full refresh, with a flash, so that dark covers leave no trace.
 - **Your menus keep working**: with the gallery open, a swipe down from the top edge opens the top menu of the screen under it, KOReader's or your home screen's. Light, night mode and rotation keep working too.
 - In English and Spanish, and it stands alone: no other plugin needed.
 
@@ -41,7 +42,9 @@ koreader/settings/galeria/pictures/
 
 ## Your wallpapers
 
-Copy a PNG or JPG picture to `koreader/settings/galeria/wallpapers/` and it shows up in the picker (the picture button, top right). Files over 4 MB are skipped. To turn a photo into one the size of the screen, in the 16 greys of e-ink:
+Copy a PNG or JPG picture to `koreader/settings/galeria/wallpapers/` and it shows up in the picker (the picture button, top right). With more than 8 wallpapers, the picker has pages: turn them with its arrows. Files over 4 MB are skipped.
+
+Galería also takes the pictures you copy to its own wallpaper folder, `koreader/plugins/galeria.koplugin/assets/wallpapers/`, next to the built-in ones. The first folder is better, though: the plugin's is lost if you delete the plugin to install it again. To turn a photo into one the size of the screen, in the 16 greys of e-ink:
 
 ```bash
 tools/make-wallpaper.sh photo.jpg my-wallpaper.png          # 1072×1448

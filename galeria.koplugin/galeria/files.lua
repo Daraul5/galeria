@@ -96,12 +96,14 @@ function Files.readText(picture_name)
 end
 
 --- Every wallpaper to choose from (galeria/wallpapers.lua catalog): Galería's own, in its
---- assets, and the reader's, read again each time. Pictures too big to use are logged.
+--- assets, and the reader's, from their folder and from next to Galería's own, read again each
+--- time. Pictures too big to use are logged.
 ---@return table[]
 function Files.wallpaperCatalog()
     local folder = Files.wallpapersFolder()
+    local builtin = Theme.assetPath("wallpapers")
     local catalog, skipped =
-        Wallpapers.catalog(Theme.assetPath("wallpapers"), folder, Files.list(folder))
+        Wallpapers.catalog(builtin, folder, Files.list(folder), Files.list(builtin))
     for _, file in ipairs(skipped) do
         logger.warn("Galeria: wallpaper over 4 MB, left out:", file.name, file.size)
     end

@@ -3,9 +3,11 @@ The wallpapers there are, and which one is chosen: pure logic, with no KOReader 
 can test it.
 
 Galería brings six, drawn as SVG in tools/wallpapers/ and turned into PNG by `make wallpapers`.
-The reader's own are the PNG and JPG files copied to koreader/settings/galeria/wallpapers/. The
-choice is kept as an id: "none", "builtin:<name>" or "user:<file name>". A chosen picture of the
-reader's that is no longer there means no wallpaper.
+The reader's own are the PNG and JPG files copied to koreader/settings/galeria/wallpapers/. Any
+other picture found next to Galería's own, in its assets/wallpapers/ folder, is the reader's too:
+that is the folder a reader finds first when looking for where the wallpapers go. The choice is
+kept as an id: "none", "builtin:<name>" or "user:<file name>". A chosen picture of the reader's
+that is no longer there means no wallpaper.
 --]]
 
 local Wallpapers = {}
@@ -35,12 +37,16 @@ end
 ---@param builtin_dir string folder of Galería's PNG
 ---@param user_dir string the reader's folder
 ---@param user_files table[] its files: `{ name, size }`
+---@param stray_files table[]|nil the files of `builtin_dir`; those that are not Galería's own
+--- are the reader's too, after the ones of `user_dir` with the same name
 ---@return table[] entries `{ id, path, builtin, key, name }`; `key` names a built-in one, `name`
 --- is a reader's file name without its extension
 ---@return table[] skipped the reader's files too big to use
-function Wallpapers.catalog(builtin_dir, user_dir, user_files)
+function Wallpapers.catalog(builtin_dir, user_dir, user_files, stray_files)
     local catalog = { { id = Wallpapers.NONE } }
+    local own = {}
     for _, key in ipairs(Wallpapers.BUILTIN) do
+        own[key .. ".png"] = true
         catalog[#catalog + 1] = {
             id = "builtin:" .. key,
             path = builtin_dir .. "/" .. key .. ".png",
@@ -48,23 +54,35 @@ function Wallpapers.catalog(builtin_dir, user_dir, user_files)
             key = key,
         }
     end
-    local mine, skipped = {}, {}
-    for _, file in ipairs(user_files) do
-        if Wallpapers.isImage(file.name) then
-            if (file.size or 0) > Wallpapers.MAX_BYTES then
-                skipped[#skipped + 1] = file
-            else
-                mine[#mine + 1] = file.name
+    -- The reader's pictures by file name, with the folder each one is in.
+    local mine, folder_of, skipped = {}, {}, {}
+    local function add(files, folder)
+        for _, file in ipairs(files or {}) do
+            if Wallpapers.isImage(file.name) and not folder_of[file.name] then
+                if (file.size or 0) > Wallpapers.MAX_BYTES then
+                    skipped[#skipped + 1] = file
+                else
+                    mine[#mine + 1] = file.name
+                    folder_of[file.name] = folder
+                end
             end
         end
     end
+    add(user_files, user_dir)
+    local strays = {}
+    for _, file in ipairs(stray_files or {}) do
+        if not own[file.name] then
+            strays[#strays + 1] = file
+        end
+    end
+    add(strays, builtin_dir)
     table.sort(mine, function(a, b)
         return a:lower() < b:lower()
     end)
     for _, file_name in ipairs(mine) do
         catalog[#catalog + 1] = {
             id = "user:" .. file_name,
-            path = user_dir .. "/" .. file_name,
+            path = folder_of[file_name] .. "/" .. file_name,
             name = (file_name:gsub("%.[^.]+$", "")),
         }
     end

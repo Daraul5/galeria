@@ -237,10 +237,11 @@ end
 function WallpaperSheet:rebuild()
     self[1]:free()
     self[1] = self:build()
-    Refresh.all()
+    Refresh.sheet(self, self.region)
 end
 
---- Hangs the gallery on a wallpaper; the sheet stays open, with its mark moved.
+--- Hangs the gallery on a wallpaper; the sheet stays open, with its mark moved. The wall's own
+--- refresh (galeria/wall_screen.lua setWallpaper) covers the sheet too.
 ---@param entry table (galeria/wallpapers.lua catalog)
 function WallpaperSheet:choose(entry)
     self.wall:setWallpaper(entry.id)

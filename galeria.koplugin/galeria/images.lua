@@ -59,11 +59,11 @@ function Images:framed(path, box_w, box_h)
 end
 
 --- A picture scaled to cover `w` × `h` (a wallpaper, or its thumbnail), or nil when it cannot be
---- read.
+--- read. When its shape is not the box's, it is bigger than the box on one side.
 ---@param path string
 ---@param w integer
 ---@param h integer
----@return table|nil blitbuffer, bigger than the box on one side when the shapes differ
+---@return table|nil blitbuffer
 function Images:cover(path, w, h)
     local key = table.concat({ "cover", path, w, h }, "|")
     if self._kept[key] == nil then

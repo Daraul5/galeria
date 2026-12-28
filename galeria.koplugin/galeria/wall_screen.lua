@@ -299,7 +299,7 @@ function WallScreen:goToPage(page)
     -- Only the page on screen keeps its pictures decoded.
     self.images:free()
     self:rebuild()
-    Refresh.turned(self)
+    Refresh.pictures(self)
 end
 
 function WallScreen:onSwipe(_, ges)
@@ -363,7 +363,7 @@ end
 --- Lays the wall out again if the screen turned (koreader/base/ffi/framebuffer.lua:428).
 function WallScreen:resize()
     if self:fitScreen() then
-        Refresh.full(self)
+        Refresh.pictures(self)
     end
 end
 

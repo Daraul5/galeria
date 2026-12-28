@@ -250,7 +250,7 @@ function ZoomScreen:toggleDescription()
     store:setShowDescription(not store:showDescription())
     store:flush()
     self:rebuild()
-    Refresh.changed(self)
+    Refresh.pictures(self)
 end
 
 --- Clears the screen down to the picture, or brings the header and the card back.
@@ -258,7 +258,7 @@ end
 function ZoomScreen:setClear(clear)
     self.clear = clear
     self:rebuild()
-    Refresh.changed(self)
+    Refresh.pictures(self)
 end
 
 --- Builds the view again: another picture, a new text, the card hidden or shown, or the screen
@@ -276,7 +276,7 @@ function ZoomScreen:show(index)
     -- Only the picture on screen stays decoded.
     self.images:free()
     self:rebuild()
-    Refresh.turned(self)
+    Refresh.pictures(self)
 end
 
 -- The text dialog of KOReader, as it edits the note of a highlight
@@ -324,7 +324,7 @@ function ZoomScreen:saveEdit(name, text)
     self.wall.store:setEdit(name, text)
     self.wall.store:flush()
     self:rebuild()
-    Refresh.changed(self)
+    Refresh.pictures(self)
 end
 
 function ZoomScreen:restore()
@@ -395,7 +395,7 @@ end
 --- Lays the view out again if the screen turned.
 function ZoomScreen:resize()
     if self:fitScreen() then
-        Refresh.full(self)
+        Refresh.pictures(self)
     end
 end
 

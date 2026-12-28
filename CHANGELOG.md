@@ -2,7 +2,10 @@
 
 ## Sin publicar
 
-Nada todavía.
+### Arreglado
+- **Fantasmas de tinta con portadas oscuras**: cada cambio de las imágenes en pantalla (abrir la galería o una imagen, pasar de página o de imagen, ocultar la descripción, despejar la pantalla, editar un texto, cambiar de fondo, girar) hace ahora un refresco completo con parpadeo (`full`), el que KOReader recomienda para imágenes grandes. Antes era un refresco sin parpadeo (`ui`) y uno completo solo cada 6 páginas. La hoja de fondos parpadea solo su parte de la pantalla al abrir y cerrar.
+- **Fondos copiados a la carpeta del plugin**: las imágenes que copies a `koreader/plugins/galeria.koplugin/assets/wallpapers/`, junto a los fondos de serie, ahora salen en el selector como tuyas. Antes solo se buscaban en `koreader/settings/galeria/wallpapers/`, que sigue siendo la carpeta recomendada y gana si hay un archivo con el mismo nombre en las dos.
+- `make smoke` comprueba el tipo de cada refresco y elige un fondo dejado en la carpeta del plugin, en la segunda página del selector; para eso prueba una copia del plugin, sin escribir nada en el proyecto.
 
 ## 0.1.0 (2026-12-12)
 

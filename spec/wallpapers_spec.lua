@@ -33,6 +33,25 @@ describe("the wallpaper catalog", function()
         assert.are.equal("Abeto", catalog[8].name)
     end)
 
+    it("takes other pictures next to Galería's own as the reader's", function()
+        local catalog = Wallpapers.catalog("/assets", "/mine", {
+            { name = "marmol.png", size = 1000 },
+        }, {
+            { name = "yeso.png", size = 7000 },
+            { name = "ladrillo.png", size = 7000 },
+            { name = "botanica.png", size = 500000 },
+            { name = "marmol.png", size = 900 },
+            { name = "._botanica.png", size = 10 },
+            { name = "leeme.txt", size = 10 },
+        })
+        local list = ids(catalog)
+        assert.are.same({ "user:botanica.png", "user:marmol.png" }, { list[8], list[9] })
+        assert.are.equal(9, #list)
+        assert.are.equal("/assets/botanica.png", catalog[8].path)
+        -- The same name in the reader's folder wins.
+        assert.are.equal("/mine/marmol.png", catalog[9].path)
+    end)
+
     it("leaves out pictures too big to decode quickly", function()
         local catalog, skipped = Wallpapers.catalog("/a", "/m", {
             { name = "huge.jpg", size = Wallpapers.MAX_BYTES + 1 },

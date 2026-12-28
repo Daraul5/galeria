@@ -156,6 +156,34 @@ function InputDialog:onShowKeyboard(...)
     return showKeyboard(self, ...)
 end
 
+-- Logs every refresh Galería asks for, with the screen and the refresh type, to check that the
+-- pictures changing get a flashing one (galeria/refresh.lua). UIManager:show goes through
+-- setDirty (koreader/frontend/ui/uimanager.lua:184, 581); UIManager:close does not
+-- (uimanager.lua:215).
+local function galeriaName(widget)
+    if widget == "all" then
+        return "all"
+    end
+    local name = type(widget) == "table" and widget.name
+    return type(name) == "string" and name:find("^galeria") and name or nil
+end
+local setDirty = UIManager.setDirty
+function UIManager:setDirty(widget, refreshtype, ...)
+    local name = galeriaName(widget)
+    if name and type(refreshtype) == "string" then
+        say("refresh", name, refreshtype)
+    end
+    return setDirty(self, widget, refreshtype, ...)
+end
+local closeWidget = UIManager.close
+function UIManager:close(widget, refreshtype, ...)
+    local name = galeriaName(widget)
+    if name and type(refreshtype) == "string" then
+        say("refresh on closing", name, refreshtype)
+    end
+    return closeWidget(self, widget, refreshtype, ...)
+end
+
 -- Runs the callback of the KOReader Button labeled `label` inside `root`
 -- (koreader/frontend/ui/widget/button.lua:450).
 local function pressButton(root, label)
@@ -375,6 +403,18 @@ local STEPS = {
         function()
             say("wallpaper chosen:", top().wall.store:wallpaper())
             shot("08-fondos-ladrillo")
+            -- The ninth wallpaper is on the sheet's second page.
+            tap("next")
+        end,
+        function()
+            tap("wallpaper user:suelto.png")
+        end,
+        function()
+            say("wallpaper chosen:", top().wall.store:wallpaper())
+            shot("08b-fondo-suelto")
+            tap("previous")
+        end,
+        function()
             tap("wallpaper user:prueba.png")
         end,
         function()

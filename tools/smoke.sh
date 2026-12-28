@@ -9,7 +9,10 @@ lang="${1:-es}"
 home="$PWD/.koreader-smoke"
 rm -rf "$home"
 mkdir -p "$home/plugins" "$home/patches" "$home/shots" "$home/books"
-ln -s "$PWD/galeria.koplugin" "$home/plugins/galeria.koplugin"
+# A copy of what `make deploy` sends, not a link: the test drops a wallpaper of the reader's in
+# the plugin's own wallpaper folder, as one may do by mistake, and it must not land in the repo.
+tools/stage-plugin.sh "$home/plugins"
+cp galeria.koplugin/assets/wallpapers/rayas.png "$home/plugins/galeria.koplugin/assets/wallpapers/suelto.png"
 cp tools/dev-patch-no-kobo-probe.lua "$home/patches/1-galeria-dev-no-kobo-probe.lua"
 cp tools/smoke-patch.lua "$home/patches/2-galeria-smoke.lua"
 # Nine sample pictures, and a wallpaper of the reader's with a hidden copy that must not show.
@@ -58,17 +61,21 @@ expect_in_order() {
 
 run_phase wall
 expect_in_order \
+    "Galeria smoke: refresh galeria_wall full" \
     "Galeria smoke: on top after opening: galeria_wall" \
     "Galeria smoke: wall after opening: page 1 of 2, 7 pictures, wallpaper builtin:yeso" \
     "Galeria smoke: KOReader's menu over the gallery: yes" \
     "Galeria smoke: on top after closing KOReader's menu: galeria_wall" \
+    "Galeria smoke: refresh galeria_wall full" \
     "Galeria smoke: wall after swipe west: page 2 of 2, 2 pictures" \
     "Galeria smoke: wall after swipe west at the end: page 2 of 2" \
     "Galeria smoke: wall after swipe east: page 1 of 2, 7 pictures" \
     "Galeria smoke: found picture 2: yes" \
+    "Galeria smoke: refresh galeria_zoom full" \
     "Galeria smoke: on top after the picture: galeria_zoom" \
     "Galeria smoke: zoom after opening: 2 / 9 Valle al amanecer edited=false description=shown" \
     "Galeria smoke: found description: yes" \
+    "Galeria smoke: refresh galeria_zoom full" \
     "Galeria smoke: zoom after hiding the description: 2 / 9 Valle al amanecer edited=false description=hidden" \
     "Galeria smoke: found picture: yes" \
     "Galeria smoke: zoom after tapping the picture: 2 / 9 Valle al amanecer edited=false description=shown clear=false" \
@@ -88,14 +95,22 @@ expect_in_order \
     "Galeria smoke: zoom after previous: 1 / 9 01 jardin edited=false" \
     "Galeria smoke: zoom after previous at the first: 9 / 9 La luna edited=false description=shown" \
     "Galeria smoke: zoom hidden for the restart: 9 / 9 La luna edited=false description=hidden" \
+    "Galeria smoke: refresh on closing galeria_zoom full" \
     "Galeria smoke: on top after a tap outside the card: galeria_wall" \
     "Galeria smoke: wall after the enlarged view: page 2 of 2, 2 pictures" \
     "Galeria smoke: night mode: true" \
     "Galeria smoke: night mode: false" \
+    "Galeria smoke: refresh galeria_wallpapers flashui" \
     "Galeria smoke: on top after the wallpaper button: galeria_wallpapers" \
-    "Galeria smoke: wallpapers: none builtin:yeso builtin:ladrillo builtin:madera builtin:lino builtin:rayas builtin:damasco user:prueba.png" \
+    "Galeria smoke: wallpapers: none builtin:yeso builtin:ladrillo builtin:madera builtin:lino builtin:rayas builtin:damasco user:prueba.png user:suelto.png" \
+    "Galeria smoke: refresh all full" \
     "Galeria smoke: wallpaper chosen: builtin:ladrillo" \
+    "Galeria smoke: found next: yes" \
+    "Galeria smoke: found wallpaper user:suelto.png: yes" \
+    "Galeria smoke: wallpaper chosen: user:suelto.png" \
+    "Galeria smoke: found wallpaper user:prueba.png: yes" \
     "Galeria smoke: wallpaper chosen: user:prueba.png" \
+    "Galeria smoke: refresh on closing galeria_wallpapers flashui" \
     "Galeria smoke: on top after closing the sheet: galeria_wall" \
     "Galeria smoke: size after rotating: 1448x1072 wall 1448x1072" \
     "Galeria smoke: wall after rotating: page 2 of 2, 2 pictures" \

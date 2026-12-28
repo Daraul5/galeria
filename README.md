@@ -14,6 +14,7 @@ Un rincón tranquilo para [KOReader](https://github.com/koreader/koreader): tus 
 - **Pantalla despejada**: el botón de las cuatro esquinas quita todo menos el cuadro, sin botones ni tarjeta. Deslizando sigues pasando de imagen, y un toque (o Atrás) regresa todo.
 - **Descripciones fijas o editables**: salen de un `.txt` junto a la imagen, y se pueden cambiar en el lector con «Editar». «Restaurar» regresa al texto del archivo.
 - **Fondos de pantalla**: seis de serie (yeso, ladrillo, madera, lino, rayas y damasco), «Sin fondo» y los tuyos.
+- **Sin fantasmas de tinta**: cada vez que cambian las imágenes en pantalla (al abrir, pasar de página o de imagen, ocultar la descripción o cambiar de fondo), la pantalla hace un refresco completo, con un parpadeo, para que las portadas oscuras no dejen rastro.
 - **No te quita tus menús**: con la galería abierta, deslizar hacia abajo desde el borde de arriba abre el menú de arriba de la pantalla que está debajo, sea el de KOReader o el de tu pantalla de inicio. La luz, el modo nocturno y el giro también siguen funcionando.
 - En español y en inglés, y funciona sola: no necesita ningún otro plugin.
 
@@ -41,7 +42,9 @@ koreader/settings/galeria/pictures/
 
 ## Tus fondos
 
-Copia una imagen PNG o JPG a `koreader/settings/galeria/wallpapers/` y aparece en el selector (el botón de la imagen, arriba a la derecha). Los archivos de más de 4 MB se saltan. Para dejar una foto del tamaño de la pantalla y en los 16 grises del e-ink:
+Copia una imagen PNG o JPG a `koreader/settings/galeria/wallpapers/` y aparece en el selector (el botón de la imagen, arriba a la derecha). Si tienes más de 8 fondos, el selector tiene páginas: pásalas con sus flechas. Los archivos de más de 4 MB se saltan.
+
+Galería también reconoce las imágenes que copies a su propia carpeta de fondos, `koreader/plugins/galeria.koplugin/assets/wallpapers/`, junto a los de serie. Pero es mejor la primera carpeta: la del plugin se pierde si lo borras para reinstalarlo. Para dejar una foto del tamaño de la pantalla y en los 16 grises del e-ink:
 
 ```bash
 tools/make-wallpaper.sh foto.jpg mi-fondo.png            # 1072×1448
